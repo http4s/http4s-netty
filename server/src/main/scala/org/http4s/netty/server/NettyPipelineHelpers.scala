@@ -106,6 +106,7 @@ private object NettyPipelineHelpers {
     }
 
     if (config.wsCompression) {
+      pipeline.addLast("ws-flowcontrol", new WebSocketInboundFlowControl())
       void(
         pipeline.addLast(
           "websocket-compression",
