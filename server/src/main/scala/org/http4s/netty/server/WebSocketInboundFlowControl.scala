@@ -16,7 +16,8 @@
 
 package org.http4s.netty.server
 
-import io.netty.channel.{ChannelDuplexHandler, ChannelHandlerContext}
+import io.netty.channel.ChannelDuplexHandler
+import io.netty.channel.ChannelHandlerContext
 import io.netty.handler.codec.http.websocketx.WebSocketFrame
 import org.http4s.netty.void
 
