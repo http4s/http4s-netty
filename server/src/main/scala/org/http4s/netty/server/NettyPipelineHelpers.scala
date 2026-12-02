@@ -55,6 +55,7 @@ import org.http4s.server.websocket.WebSocketBuilder2
 private object NettyPipelineHelpers {
 
   private val idleHandlerName = "idle-handler"
+  private val wsFlowControlName = "websocket-flow-control"
   private val wsCompressionName = "websocket-compression"
   private val wsAggregatorName = "websocket-aggregator"
   private val streamsHandlerName = "serverStreamsHandler"
@@ -64,6 +65,7 @@ private object NettyPipelineHelpers {
   private val h1HandlerNames =
     Seq(
       idleHandlerName,
+      wsFlowControlName,
       wsCompressionName,
       wsAggregatorName,
       streamsHandlerName,
@@ -255,6 +257,7 @@ private object NettyPipelineHelpers {
     }
 
     if (config.wsCompression) {
+      pipeline.addLast(wsFlowControlName, new WebSocketInboundFlowControl())
       void(
         pipeline.addLast(
           wsCompressionName,
