@@ -13,21 +13,21 @@ inThisBuild(
     ),
     licenses := Seq(License.Apache2),
     tlBaseVersion := "0.5",
-    crossScalaVersions := Seq(Scala213, Scala212, "3.3.7"),
+    crossScalaVersions := Seq(Scala213, Scala212, "3.3.9"),
     ThisBuild / scalaVersion := Scala213,
     githubWorkflowJavaVersions := Seq(JavaSpec.temurin("17"))
   )
 )
 
-val http4sVersion = "0.23.34"
+val http4sVersion = "0.23.39"
 
-val jetty = "12.1.9"
+val jetty = "12.1.15"
 
-val netty = "4.1.134.Final"
+val netty = "4.1.141.Final"
 
-val munit = "1.3.0"
+val munit = "1.3.6"
 
-val munitScalaCheck = "1.3.0"
+val munitScalaCheck = "1.3.1"
 
 val io_uring = "0.0.26.Final"
 
@@ -50,7 +50,7 @@ lazy val core = project
     name := "http4s-netty-core",
     libraryDependencies ++= List(
       "co.fs2" %% "fs2-reactive-streams" % "3.13.0",
-      ("com.typesafe.netty" % "netty-reactive-streams-http" % "2.0.18")
+      ("com.typesafe.netty" % "netty-reactive-streams-http" % "2.0.20")
         .exclude("io.netty", "netty-codec-http")
         .exclude("io.netty", "netty-handler"),
       "io.netty" % "netty-codec-http" % netty,
@@ -77,7 +77,7 @@ lazy val server = project
       "org.scalameta" %% "munit-scalacheck" % munitScalaCheck % Test,
       "org.http4s" %% "http4s-circe" % http4sVersion % Test,
       "org.http4s" %% "http4s-jdk-http-client" % "0.10.0" % Test,
-      "org.typelevel" %% "munit-cats-effect" % "2.2.0" % Test,
+      "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test,
       "org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0" % Test
     ),
     libraryDependencySchemes += "org.typelevel" %% "munit-cats-effect" % VersionScheme.Always, // "early-semver",
