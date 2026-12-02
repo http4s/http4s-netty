@@ -99,8 +99,11 @@ class WebSocketInboundFlowControlTest extends FunSuite {
     channel.read()
     assertEquals(received(channel), List("a1"))
     void(
-      channel.writeInbound(new ContinuationWebSocketFrame(true, 0, "a2")),
-      new TextWebSocketFrame("b"))
+      channel.writeInbound(
+        new ContinuationWebSocketFrame(true, 0, "a2"),
+        new TextWebSocketFrame("b")
+      )
+    )
     assertEquals(received(channel), List("a2"))
     void(channel.finishAndReleaseAll())
   }
