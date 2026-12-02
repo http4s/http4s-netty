@@ -24,7 +24,6 @@ import com.typesafe.netty.http._
 import fs2.Chunk
 import fs2.Stream
 import fs2.interop.reactivestreams._
-import fs2.{io => _}
 import io.netty.buffer.ByteBuf
 import io.netty.buffer.ByteBufUtil
 import io.netty.buffer.Unpooled
