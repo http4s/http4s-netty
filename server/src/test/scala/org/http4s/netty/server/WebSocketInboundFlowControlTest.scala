@@ -17,13 +17,13 @@
 package org.http4s.netty.server
 
 import io.netty.channel.embedded.EmbeddedChannel
-import io.netty.handler.codec.http.{DefaultHttpRequest, HttpMethod, HttpVersion}
-import io.netty.handler.codec.http.websocketx.{
-  ContinuationWebSocketFrame,
-  PingWebSocketFrame,
-  TextWebSocketFrame,
-  WebSocketFrame
-}
+import io.netty.handler.codec.http.DefaultHttpRequest
+import io.netty.handler.codec.http.HttpMethod
+import io.netty.handler.codec.http.HttpVersion
+import io.netty.handler.codec.http.websocketx.ContinuationWebSocketFrame
+import io.netty.handler.codec.http.websocketx.PingWebSocketFrame
+import io.netty.handler.codec.http.websocketx.TextWebSocketFrame
+import io.netty.handler.codec.http.websocketx.WebSocketFrame
 import munit.FunSuite
 import org.http4s.netty.void
 
