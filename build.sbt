@@ -22,7 +22,7 @@ inThisBuild(
 
 val http4sVersion = "0.23.39"
 
-val jetty = "12.1.15"
+val jetty = "12.1.16"
 
 val netty = "4.2.21.Final"
 
