@@ -26,7 +26,7 @@ val jetty = "12.1.15"
 
 val netty = "4.2.21.Final"
 
-val munit = "1.3.6"
+val munit = "1.3.7"
 
 val munitScalaCheck = "1.3.1"
 
